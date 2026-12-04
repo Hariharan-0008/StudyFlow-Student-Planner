@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Student Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2>✦ StudyFlow</h2>
+        <p class="side-label">MENU</p>
+        <button class="nav active" id="allNav">▦ Dashboard</button>
+        <button class="nav" id="pendingNav">◷ Pending Tasks</button>
+        <button class="nav" id="completedNav">✓ Completed Tasks</button>
+        <div class="side-bottom">
+            <p>Stay focused.</p>
+            <small>One task at a time.</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header>
+            <div>
+                <p class="greeting">YOUR PERSONAL WORKSPACE</p>
+                <h1 id="pageTitle">Dashboard</h1>
+<p class="subtitle" id="pageSubtitle">
+    Organize your day. Achieve your goals.
+</p>
+            </div>
+            <div class="today" id="today"></div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Tasks</span>
+                <h2 id="totalCount">0</h2>
+                <small>All your tasks</small>
+            </div>
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2 id="pendingCount">0</h2>
+                <small>Tasks to complete</small>
+            </div>
+            <div class="stat-card">
+                <span>Completed</span>
+                <h2 id="completedCount">0</h2>
+                <small>Tasks finished</small>
+            </div>
+            <div class="stat-card">
+                <span>Progress</span>
+                <h2 id="progressCount">0%</h2>
+                <small>Your productivity</small>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="task-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Manage your daily activities</p>
+                    </div>
+                    <select id="filter">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <form id="taskForm">
+                    <input type="text" id="taskInput"
+                           placeholder="What do you need to do?" required>
+
+                    <div class="form-row">
+                        <select id="category">
+    <option value="Study">Study</option>
+    <option value="Assignment">Assignment</option>
+    <option value="Personal">Personal</option>
+    <option value="Project">Project</option>
+</select>
+
+<select id="priority">
+    <option value="High">High Priority</option>
+    <option value="Medium" selected>Medium Priority</option>
+    <option value="Low">Low Priority</option>
+</select>
+
+                        <input type="date" id="deadline" required>
+                        <button type="submit" id="addBtn">+ Add Task</button>
+                    </div>
+                </form>
+
+                <input type="text" id="searchInput"
+placeholder="🔍 Search your tasks..." class="search-box">
+
+<div id="taskList"></div>
+            </div>
+
+            <aside class="progress-section">
+                <h2>Daily Progress</h2>
+                <p>Keep moving forward!</p>
+
+                <div class="progress-circle" id="progressCircle">
+                    <div class="circle-inner">
+                        <h2 id="circlePercent">0%</h2>
+                        <small>Completed</small>
+                    </div>
+                </div>
+
+                <p class="motivation" id="motivation">
+                    Start with your first task!
+                </p>
+
+                <div class="tip">
+                    <strong>💡 Productivity Tip</strong>
+                    <p>Break big tasks into smaller steps. Consistency is the key to success.</p>
+                </div>
+            </aside>
+                </section>
+
+        <!-- Weekly Analytics -->
+        <section class="analytics-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Weekly Analytics</h2>
+                    <p>Your productivity this week</p>
+                </div>
+                <span class="analytics-tag">This Week</span>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-summary">
+                    <h3 id="weeklyTotal">0</h3>
+                    <p>Tasks completed this week</p>
+                </div>
+
+                <div id="weeklyChart" class="weekly-chart"></div>
+            </div>
+        </section>
+
+        
+        <footer>
+            StudyFlow © 2026 | Built for better productivity
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
